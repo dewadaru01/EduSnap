@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSnap! STEM Photobooth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="flash-overlay"></div>
+    <div class="formula-bg"></div>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setLanguage('id')">ID</button>
+        <button class="lang-btn" onclick="setLanguage('ms')">MY</button>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div class="screen active" id="welcome-screen">
+        <div class="logo-area">
+            <h1 data-lang="welcome-title">WELCOME TO EDUSNAP!</h1>
+            <p data-lang="welcome-subtitle">YOUR STEM ADVENTURE STARTS HERE...</p>
+        </div>
+        <button id="start-btn" class="start-pill-btn" data-lang="start-btn">START</button>
+    </div>
+
+    <!-- Topic Selection -->
+    <div class="screen" id="topic-screen">
+        <h2 class="title-main" data-lang="choose-topic">Choose Your STEM TOPIC</h2>
+        <div class="topic-grid">
+            <button class="topic-btn" onclick="selectTopic('SCIENCE')" data-lang="topic-science">SCIENCE</button>
+            <button class="topic-btn" onclick="selectTopic('Technology')" data-lang="topic-tech">Technology</button>
+            <button class="topic-btn" onclick="selectTopic('Engineering')" data-lang="topic-eng">Engineering</button>
+            <button class="topic-btn" onclick="selectTopic('Mathematics')" data-lang="topic-math">Mathematics</button>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="screen" id="quiz-screen">
+        <div class="quiz-card">
+            <span class="badge" id="topic-badge">STEM</span>
+            <h2 id="question-text">Loading...</h2>
+            <div class="options-container" id="answer-buttons"></div>
+        </div>
+    </div>
+    
+    <!-- Feedback Screen -->
+    <div class="screen" id="feedback-screen">
+        <div class="feedback-card">
+            <h1 id="feedback-status">CORRECT!!</h1>
+            <h3 class="why-title" data-lang="why-title">Why?</h3>
+            <p id="feedback-text">Explanation...</p>
+            <button id="next-btn" class="next-btn" data-lang="next-btn">NEXT QUESTION</button>
+        </div>
+    </div>
+
+    <!-- Camera Screen -->
+    <div class="screen" id="camera-screen">
+        <div class="camera-ui">
+            <p id="photo-status">Photo 1 of 3</p>
+            <div class="video-container">
+                <video id="webcam-feed" autoplay playsinline></video>
+                <div class="countdown-overlay" id="countdown">3</div>
+            </div>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="applyFilter('none')" data-lang="filter-normal">Normal</button>
+                <button class="filter-btn" onclick="applyFilter('grayscale(100%)')" data-lang="filter-bw">B&W</button>
+                <button class="filter-btn" onclick="applyFilter('sepia(80%)')" data-lang="filter-vintage">Vintage</button>
+                <button class="filter-btn" onclick="applyFilter('hue-rotate(180deg) brightness(1.2)')" data-lang="filter-cyber">Cyber</button>
+            </div>
+            <button id="capture-btn" class="shutter-btn"></button>
+        </div>
+        <canvas id="temp-canvas" style="display:none;"></canvas> <!-- Add this after the existing canvas elements -->
+<canvas id="debug-canvas" style="display:none; position:absolute; top:-9999px;"></canvas>
+    </div>
+
+    <!-- Design Selection -->
+    <div class="screen" id="design-screen">
+        <h2 class="title-main" data-lang="choose-design">Choose your design</h2>
+        <div class="design-grid">
+            <div class="design-option" onclick="selectDesign('classic')">
+                <div class="design-preview classic"></div>
+                <p data-lang="design-classic">Classic</p>
+            </div>
+            <div class="design-option" onclick="selectDesign('modern')">
+                <div class="design-preview modern"></div>
+                <p data-lang="design-modern">Tech Edge</p>
+            </div>
+            <div class="design-option" onclick="selectDesign('stem')">
+                <div class="design-preview stem"></div>
+                <p data-lang="design-stem">Blueprint</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Printing Screen -->
+    <div class="screen" id="printing-screen">
+        <div class="loader-container">
+            <div class="printer-icon">🖨️</div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="print-progress"></div>
+            </div>
+            <h2 data-lang="printing-title">Printing your photo now</h2>
+            <p data-lang="printing-subtitle">almost there...</p>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="screen" id="result-screen">
+        <h2 class="result-title" data-lang="result-title">DONE</h2>
+        <div class="result-container">
+            <canvas id="final-strip"></canvas>
+        </div>
+        <div class="action-buttons">
+            <button id="download-btn" class="action-btn" data-lang="btn-save">SAVE IMAGE</button>
+            <button id="print-btn" class="action-btn" data-lang="btn-print">PRINT</button>
+            <button id="restart-final-btn" class="action-btn" data-lang="btn-restart">RESTART</button>
+        </div>
+    </div>
+
+    <!-- Audio elements for sound effects -->
+    <audio id="sound-click" preload="auto">
+        <source src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==" type="audio/wav">
+    </audio>
+    <audio id="sound-countdown" preload="auto">
+        <source src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
